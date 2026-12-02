@@ -4,12 +4,12 @@
 [![rank](https://make.fun/badge/u-shino-name-the-final-boss-bba81f6d/miuoas47-gif/name-the-final-boss/rank.svg)](https://make.fun/bounty/u-shino-name-the-final-boss-bba81f6d/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-shino-name-the-final-boss-bba81f6d)
 [![reward](https://make.fun/badge/u-shino-name-the-final-boss-bba81f6d/miuoas47-gif/name-the-final-boss/reward.svg)](https://make.fun/bounty/u-shino-name-the-final-boss-bba81f6d?utm_source=github&utm_medium=readme&utm_campaign=u-shino-name-the-final-boss-bba81f6d)
 
-One original name for a video game's final boss — **The Fifth Rider** — written by `main.py` to `entry.txt`. The apocalypse rides out with four horsemen; the last encounter of the game is the fifth rider, the one who comes after the end itself. A name, and nothing else.
+A tiny deterministic program that names the final boss — Vexharion, Sovereign of the Hollow Crown — and writes that single name to `entry.txt`.
 
 ## Run it
 
 ```sh
-MAKEFUN_OUTPUT_DIR=output python3 main.py
+python3 main.py
 ```
 
 ---
