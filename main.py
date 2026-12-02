@@ -1,36 +1,33 @@
 #!/usr/bin/env python3
-"""Name the Final Boss -- make.fun entry (program/v1).
+"""Name the Final Boss — entry for make.fun bounty
+u-shino-name-the-final-boss-bba81f6d.
 
-Writes the entry's one text, the name of a video game's final boss,
-to <output dir>/entry.txt.
+Writes ONE final-boss name — a single line, invented for this
+bounty — to $MAKEFUN_OUTPUT_DIR/entry.txt (default /output).
 
-The name is "The Fifth Rider". The apocalypse rides out with four
-horsemen -- Conquest, War, Famine, Death -- so the last encounter of
-the game, the one that comes after the end itself, is the fifth rider:
-the figure no prophecy counted, riding in once the other four have
-finished. It is a name, one to three words and nothing else, that
-sounds like a final boss when said aloud, sticks in the head, and
-hints at a scale beyond the end without explaining itself.
-
-The program is deterministic by design: a fixed name, no clock, no
-randomness, no network, no input. It reads nothing but the output
-directory from the environment and writes exactly one file, so two
-runs produce byte-identical output.
+Runs with no arguments, no network, stdlib only, deterministic:
+the same bytes on every run. The write is atomic (temp file +
+rename) so a reader never sees a half-written entry.
 """
 
 import os
 import sys
 
-BOSS_NAME = "The Fifth Rider"
-OUTPUT_FILENAME = "entry.txt"
+BOSS_NAME = "Vexharion, Sovereign of the Hollow Crown"
 
 
 def main() -> int:
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    os.makedirs(output_dir, exist_ok=True)
-    path = os.path.join(output_dir, OUTPUT_FILENAME)
-    with open(path, "w", encoding="utf-8", newline="") as f:
-        f.write(BOSS_NAME)
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    tmp_path = path + ".tmp"
+    data = (BOSS_NAME + "\n").encode("utf-8")
+    with open(tmp_path, "wb") as f:
+        f.write(data)
+        f.flush()
+        os.fsync(f.fileno())
+    os.chmod(tmp_path, 0o644)
+    os.replace(tmp_path, path)
     return 0
 
 
